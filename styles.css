@@ -1,0 +1,627 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+
+  --bg:#05010f;
+
+  --pink:#ff006e;
+  --orange:#ff8500;
+  --blue:#00e5ff;
+  --lime:#d9ff00;
+
+  --text:#ffffff;
+  --muted:#cfcfe5;
+
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Space Grotesk',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* =========================
+   BACKGROUND BLOBS
+========================= */
+
+.blob{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(140px);
+  pointer-events:none;
+  z-index:-2;
+}
+
+.blob-1{
+  width:500px;
+  height:500px;
+
+  background:var(--pink);
+
+  top:-150px;
+  left:-150px;
+
+  opacity:.18;
+}
+
+.blob-2{
+  width:600px;
+  height:600px;
+
+  background:var(--blue);
+
+  right:-200px;
+  top:25%;
+
+  opacity:.16;
+}
+
+.blob-3{
+  width:500px;
+  height:500px;
+
+  background:var(--orange);
+
+  left:30%;
+  bottom:-200px;
+
+  opacity:.18;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+
+  background:
+  linear-gradient(
+    to bottom,
+    rgba(5,1,15,.92),
+    rgba(5,1,15,.25)
+  );
+
+  backdrop-filter:blur(10px);
+}
+
+nav{
+  max-width:1400px;
+  margin:auto;
+
+  padding:24px 40px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-family:'Outfit',sans-serif;
+  font-size:1.2rem;
+  font-weight:900;
+
+  letter-spacing:2px;
+
+  color:var(--blue);
+}
+
+nav ul{
+  display:flex;
+  gap:35px;
+  list-style:none;
+}
+
+nav a{
+  text-decoration:none;
+  color:white;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:var(--pink);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+
+  min-height:100vh;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+
+  padding:0 8%;
+}
+
+.hero h1{
+
+  font-family:'Outfit',sans-serif;
+
+  font-size:
+  clamp(5rem,16vw,13rem);
+
+  font-weight:900;
+
+  line-height:.85;
+
+  letter-spacing:-8px;
+
+  text-transform:uppercase;
+}
+
+.hero h1:first-child{
+
+  background:
+  linear-gradient(
+    90deg,
+    var(--pink),
+    var(--orange)
+  );
+
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero h1:last-child{
+
+  background:
+  linear-gradient(
+    90deg,
+    var(--blue),
+    var(--lime)
+  );
+
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero-subtitle{
+
+  margin-top:25px;
+
+  font-size:
+  clamp(1rem,2vw,1.4rem);
+
+  letter-spacing:4px;
+
+  color:var(--muted);
+}
+
+/* =========================
+   MASK REVEALS
+========================= */
+
+.reveal-mask{
+  overflow:hidden;
+}
+
+.reveal{
+  transform:translateY(120%);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section{
+
+  padding:
+  140px 8%;
+}
+
+.section-tag{
+
+  color:var(--lime);
+
+  letter-spacing:4px;
+
+  margin-bottom:20px;
+
+  font-size:.85rem;
+}
+
+.section-title{
+
+  font-family:'Outfit',sans-serif;
+
+  font-size:
+  clamp(3rem,8vw,6rem);
+
+  line-height:.95;
+}
+
+.section-text{
+
+  max-width:700px;
+
+  margin-top:25px;
+
+  color:var(--muted);
+
+  line-height:1.9;
+
+  font-size:1.1rem;
+}
+
+/* =========================
+   EXPERIENCE CARDS
+========================= */
+
+.card-grid{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(280px,1fr));
+
+  gap:30px;
+
+  margin-top:50px;
+}
+
+.experience-card{
+
+  padding:40px;
+
+  border-radius:30px;
+
+  min-height:260px;
+
+  position:relative;
+
+  overflow:hidden;
+
+  transform:
+  translateY(100px)
+  scale(.8);
+
+  opacity:0;
+
+  transition:
+  transform .4s,
+  opacity .4s;
+}
+
+.experience-card span{
+
+  display:block;
+
+  margin-bottom:20px;
+
+  font-size:3rem;
+
+  font-weight:800;
+}
+
+.experience-card h3{
+
+  font-family:'Outfit',sans-serif;
+
+  font-size:2rem;
+
+  margin-bottom:15px;
+}
+
+.experience-card p{
+
+  line-height:1.8;
+}
+
+.experience-card:nth-child(1){
+
+  background:
+  linear-gradient(
+    135deg,
+    #ff006e,
+    #ff4d00
+  );
+}
+
+.experience-card:nth-child(2){
+
+  background:
+  linear-gradient(
+    135deg,
+    #00e5ff,
+    #0057ff
+  );
+}
+
+.experience-card:nth-child(3){
+
+  background:
+  linear-gradient(
+    135deg,
+    #ff8500,
+    #ff006e
+  );
+}
+
+.experience-card:nth-child(4){
+
+  background:
+  linear-gradient(
+    135deg,
+    #d9ff00,
+    #00ff85
+  );
+
+  color:#111;
+}
+
+/* =========================
+   ARTISTS
+========================= */
+
+.artist-panel{
+
+  margin-top:30px;
+
+  min-height:300px;
+
+  border-radius:40px;
+
+  display:flex;
+  align-items:center;
+
+  padding:0 60px;
+
+  overflow:hidden;
+}
+
+.artist-mask{
+  overflow:hidden;
+}
+
+.artist-name{
+
+  font-family:'Outfit',sans-serif;
+
+  font-size:
+  clamp(3rem,10vw,8rem);
+
+  font-weight:900;
+
+  transform:translateY(120%);
+}
+
+.pink{
+  background:
+  linear-gradient(
+    135deg,
+    #ff006e,
+    #ff4d8f
+  );
+}
+
+.blue{
+  background:
+  linear-gradient(
+    135deg,
+    #00e5ff,
+    #005eff
+  );
+}
+
+.orange{
+  background:
+  linear-gradient(
+    135deg,
+    #ff8500,
+    #ff4800
+  );
+}
+
+.lime{
+  background:
+  linear-gradient(
+    135deg,
+    #d9ff00,
+    #7dff00
+  );
+
+  color:#111;
+}
+
+/* =========================
+   TIMELINE
+========================= */
+
+.timeline{
+
+  margin-top:60px;
+
+  display:flex;
+  flex-direction:column;
+
+  gap:25px;
+}
+
+.timeline-day{
+
+  font-family:'Outfit',sans-serif;
+
+  font-size:
+  clamp(2rem,6vw,5rem);
+
+  font-weight:800;
+
+  border-left:
+  4px solid var(--pink);
+
+  padding-left:30px;
+
+  transform:
+  translateX(-120px);
+
+  opacity:0;
+}
+
+/* =========================
+   CTA
+========================= */
+
+.cta{
+
+  padding:
+  180px 8%;
+
+  text-align:center;
+}
+
+.cta h2{
+
+  font-family:'Outfit',sans-serif;
+
+  font-size:
+  clamp(3rem,8vw,8rem);
+
+  line-height:.9;
+
+  background:
+  linear-gradient(
+    90deg,
+    var(--pink),
+    var(--orange),
+    var(--blue),
+    var(--lime)
+  );
+
+  -webkit-background-clip:text;
+
+  color:transparent;
+}
+
+.cta p{
+
+  margin:25px auto;
+
+  max-width:600px;
+
+  color:var(--muted);
+
+  line-height:1.8;
+}
+
+.cta button{
+
+  margin-top:20px;
+
+  padding:
+  18px 40px;
+
+  border:none;
+
+  border-radius:999px;
+
+  background:
+  linear-gradient(
+    90deg,
+    var(--pink),
+    var(--orange)
+  );
+
+  color:white;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.cta button:hover{
+
+  transform:
+  translateY(-5px)
+  scale(1.05);
+
+  box-shadow:
+  0 0 40px rgba(255,0,110,.5);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+  padding:60px 8%;
+
+  text-align:center;
+
+  border-top:
+  1px solid rgba(255,255,255,.08);
+}
+
+footer h3{
+
+  color:var(--blue);
+
+  font-family:'Outfit',sans-serif;
+}
+
+footer p{
+
+  margin-top:10px;
+
+  color:var(--muted);
+}
+
+.experience-card,
+.artist-panel,
+.timeline-day,
+.reveal-group{
+  will-change:
+  transform,
+  opacity;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+  nav{
+
+    flex-direction:column;
+
+    gap:20px;
+  }
+
+  nav ul{
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+  }
+
+  .artist-panel{
+
+    padding:0 25px;
+  }
+
+}
